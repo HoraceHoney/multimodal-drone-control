@@ -1,0 +1,16 @@
+opencv-python>=4.8.0
+pyyaml>=6.0
+numpy>=1.26.0
+mediapipe>=0.10.0
+sounddevice>=0.4.6
+vosk>=0.3.45
+pytest>=8.0.0
+eclipse-sumo>=1.20.0
+traci>=1.20.0
+torch>=2.0.0
+
+# Optional heavier / hardware-specific engines:
+# ultralytics>=8.1.0      # YOLOv8 object detection
+# faster-whisper>=1.0.0   # Whisper offline speech recognition
+# pymavlink>=2.4.0        # PX4 / ArduPilot MAVLink backend
+# djitellopy>=2.5.0       # DJI Tello backend

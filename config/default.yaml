@@ -1,0 +1,92 @@
+# Multimodal Drone Control Configuration
+
+backend:
+  type: "sim_webcam"  # Options: sim_webcam, mavlink, tello
+  takeoff_altitude_m: 1.2
+  mavlink_url: "udp://:14540"
+  tello_connect_timeout_s: 10.0
+
+camera:
+  source: 0  # Webcam index, video path, or RTSP URL
+  width: 960
+  height: 540
+  fps: 30
+  flip_horizontal: true  # Mirror webcam for intuitive gesture feedback
+
+safety:
+  max_vx: 0.8        # m/s forward/backward
+  max_vy: 0.8        # m/s left/right
+  max_vz: 0.5        # m/s up/down
+  max_yaw_rate: 45.0 # deg/s
+  low_battery_pct: 15.0
+  operator_lockout_ms: 1500  # Pause CV tracking briefly after explicit voice/sign cmd
+  default_command_ttl_ms: 500
+  manual_nudge_speed: 0.4
+  manual_yaw_speed: 30.0
+  manual_nudge_ttl_ms: 1200
+
+object_detector:
+  engine: "auto"  # auto (yolo if installed else opencv_hog), yolo, opencv_hog, none
+  model_path: "models/drone_yolov8n.pt"
+  target_classes: ["person", "obstacle"]
+  min_confidence: 0.38
+  iou_match_threshold: 0.35
+
+visual_servo:
+  target_height_ratio: 0.48
+  deadband: 0.08
+  kp_yaw: 40.0
+  ki_yaw: 0.0
+  kd_yaw: 6.0
+  kp_vz: 0.65
+  ki_vz: 0.0
+  kd_vz: 0.1
+  kp_vx: 1.1
+  ki_vx: 0.0
+  kd_vx: 0.15
+  coast_ms: 500
+  lost_hover_ms: 3000
+
+tailing:
+  standoff_distance_m: 4.5
+  listen_standoff_m: 2.0
+  cruise_altitude_m: 2.5
+  listen_altitude_m: 1.6
+  camera_pitch_deg: 16.0
+  max_tail_speed: 2.6
+  corner_pursuit_timeout_ms: 6000
+  min_reid_similarity: 0.58
+
+gesture:
+  enabled: true
+  engine: "auto"  # auto (mediapipe if installed), mediapipe, none
+  model_path: "models/hand_landmarker.task"
+  use_dl_model: true
+  ml_model_path: "models/sign_mlp.pt"
+  ml_min_confidence: 0.70
+  min_detection_confidence: 0.65
+  min_tracking_confidence: 0.6
+  hold_ms: 500
+  estop_hold_ms: 250
+  cooldown_ms: 1500
+  nudge_ttl_ms: 350
+
+voice:
+  enabled: true
+  engine: "auto"  # auto (vosk/faster_whisper/text fallback), vosk, faster_whisper, text
+  use_dl_model: true
+  ml_model_path: "models/voice_intent_mlp.pt"
+  ml_min_confidence: 0.65
+  wake_word: "aero"  # Set empty "" for push-to-talk or direct command mode
+  require_wake_word: true
+  vosk_model_path: ""
+  whisper_model_size: "tiny.en"
+  sample_rate: 16000
+  min_confidence: 0.55
+  command_ttl_ms: 1200
+
+hud:
+  window_name: "Multimodal Drone Control (Sim/Live)"
+  show_landmarks: true
+  show_boxes: true
+  show_virtual_drone: true

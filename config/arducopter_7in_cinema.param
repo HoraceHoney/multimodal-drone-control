@@ -1,0 +1,82 @@
+# ArduCopter Reference Parameters — 7-inch Cinema Deadcat (Matek H743-SLIM V3)
+# Review and merge selectively in Mission Planner / QGroundControl AFTER flashing
+# MatekH743 firmware and completing Accelerometer/Compass/RC calibrations.
+
+# --- Frame & Motors (Quad-X, DShot600) ---
+FRAME_CLASS,1
+FRAME_TYPE,1
+MOT_PWM_TYPE,6          # DShot600
+MOT_SPIN_ARM,0.08
+MOT_SPIN_MIN,0.12
+MOT_THST_EXPO,0.65      # Smooth mid-stick curve for 7" props on 6S
+SERVO_BLH_AUTO,1        # Enable BLHeli pass-through & telemetry
+
+# --- Battery Monitor & 6S Li-Ion (21700 P45B) Failsafes ---
+BATT_MONITOR,4          # Analog Voltage + Current (calibrate BATT_VOLT_MULT & BATT_AMP_PERVLT)
+BATT_CAPACITY,4500      # 4500 mAh Molicel P45B
+BATT_ARM_VOLT,21.0      # Prevent arming below 3.50V/cell
+BATT_LOW_VOLT,19.8      # 3.30V/cell low warning -> RTL/Land
+BATT_CRT_VOLT,18.6      # 3.10V/cell critical -> immediate Land
+BATT_FS_LOW_ACT,2       # 2 = RTL (or 1 = Land indoors)
+BATT_FS_CRT_ACT,1       # 1 = Land
+
+# --- MatekH743 Serial Port Mapping ---
+# SERIAL1 = UART7 -> SiK Telemetry Radio (57600 baud, MAVLink2)
+SERIAL1_PROTOCOL,2
+SERIAL1_BAUD,57
+
+# SERIAL3 = USART2 -> M10 GPS
+SERIAL3_PROTOCOL,5
+
+# SERIAL4 = USART3 -> MicoAir MTF-01 (Optical Flow + ToF, set to mav-apm @ 115200)
+SERIAL4_PROTOCOL,1
+SERIAL4_BAUD,115
+SERIAL4_OPTIONS,1024    # Don't forward MAVLink back out
+
+# SERIAL5 = UART8 -> Analog VTX Control (3=SmartAudio, 4=IRC Tramp)
+SERIAL5_PROTOCOL,4
+
+# SERIAL6 = UART4 -> ESC Telemetry (RX4)
+SERIAL6_PROTOCOL,16
+
+# SERIAL7 = UART6 -> ExpressLRS (CRSF RC Input)
+SERIAL7_PROTOCOL,23
+BRD_ALT_CONFIG,1
+
+# --- Optical Flow & Rangefinder (MicoAir MTF-01) ---
+FLOW_TYPE,5             # MAVLink optical flow
+FLOW_ORIENT_YAW,0       # Verify arrow orientation on belly pod (0 or 18000)
+RNGFND1_TYPE,10         # MAVLink rangefinder
+RNGFND1_MIN_CM,1
+RNGFND1_MAX_CM,800      # 8m max range
+RNGFND1_ORIENT,25       # Downward-facing
+
+# --- Dual EKF3 Sources (Switchable via RC7_OPTION=90) ---
+AHRS_EKF_TYPE,3
+EK3_SRC_OPTIONS,0
+
+# Source Set 1: Outdoor GPS + Baro + Compass
+EK3_SRC1_POSXY,3        # GPS
+EK3_SRC1_VELXY,3        # GPS
+EK3_SRC1_POSZ,1         # Barometer
+EK3_SRC1_VELZ,3         # GPS
+EK3_SRC1_YAW,1          # Compass
+
+# Source Set 2: Indoor / GPS-Denied (Optical Flow + ToF Rangefinder)
+EK3_SRC2_POSXY,0        # None (velocity hold)
+EK3_SRC2_VELXY,5        # Optical Flow
+EK3_SRC2_POSZ,2         # RangeFinder
+EK3_SRC2_VELZ,0         # None
+EK3_SRC2_YAW,1          # Compass
+
+# Switch Channel 7 to toggle Outdoor GPS (SRC1) vs Indoor Flow (SRC2)
+RC7_OPTION,90
+
+# --- GUIDED / Offboard Cinema Speed Limits & Safety ---
+WPNAV_SPEED,350         # 3.5 m/s max guided horizontal speed
+WPNAV_SPEED_UP,150      # 1.5 m/s climb
+WPNAV_SPEED_DN,100      # 1.0 m/s descent
+PILOT_SPEED_DN,120
+FS_THR_ENABLE,1         # RC Failsafe enabled -> RTL
+FS_GCS_ENABLE,1         # GCS/MAVLink heartbeat failsafe enabled
+GUID_OPTIONS,0

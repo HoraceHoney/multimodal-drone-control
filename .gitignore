@@ -1,0 +1,30 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated datasets, training outputs & recordings (reproducible via ml/ scripts)
+data/
+outputs/
+runs/
+yolov8n.pt
+
+# Environment & credentials
+.env
+.env.*
+*.key
+*.pem
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

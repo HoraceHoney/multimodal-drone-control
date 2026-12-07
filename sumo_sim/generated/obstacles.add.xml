@@ -1,0 +1,18 @@
+<additional>
+    <poly id="obs_1" type="obstacle_pillar" color="180,75,75,255" fill="1" layer="2" shape="101.14,32.18 100.64,33.37 99.45,33.87 98.25,33.37 97.76,32.18 98.25,30.98 99.45,30.48 100.64,30.98"/>
+    <poly id="obs_2" type="obstacle_crate" color="185,120,55,255" fill="1" layer="2" shape="98.90,51.48 96.92,51.48 96.92,49.50 98.90,49.50"/>
+    <poly id="obs_3" type="obstacle_building" color="110,125,150,255" fill="1" layer="2" shape="51.86,83.96 47.54,83.96 47.54,79.65 51.86,79.65"/>
+    <poly id="obs_4" type="obstacle_crate" color="185,120,55,255" fill="1" layer="2" shape="41.20,49.28 39.04,49.28 39.04,47.12 41.20,47.12"/>
+    <poly id="obs_5" type="obstacle_tree" color="45,170,70,255" fill="1" layer="2" shape="25.93,92.35 25.54,93.27 24.62,93.66 23.69,93.27 23.31,92.35 23.69,91.42 24.62,91.04 25.54,91.42"/>
+    <poly id="obs_6" type="obstacle_crate" color="185,120,55,255" fill="1" layer="2" shape="45.90,33.89 43.80,33.89 43.80,31.79 45.90,31.79"/>
+    <poly id="obs_7" type="obstacle_building" color="110,125,150,255" fill="1" layer="2" shape="13.34,26.83 10.00,26.83 10.00,23.49 13.34,23.49"/>
+    <poly id="obs_8" type="obstacle_crate" color="185,120,55,255" fill="1" layer="2" shape="67.61,70.32 65.36,70.32 65.36,68.06 67.61,68.06"/>
+    <poly id="obs_9" type="obstacle_pillar" color="180,75,75,255" fill="1" layer="2" shape="98.43,18.94 98.12,19.68 97.39,19.98 96.65,19.68 96.34,18.94 96.65,18.20 97.39,17.90 98.12,18.20"/>
+    <poly id="obs_10" type="obstacle_pillar" color="180,75,75,255" fill="1" layer="2" shape="34.45,14.07 34.09,14.94 33.21,15.30 32.34,14.94 31.98,14.07 32.34,13.20 33.21,12.83 34.09,13.20"/>
+    <poly id="obs_11" type="obstacle_building" color="110,125,150,255" fill="1" layer="2" shape="57.08,39.55 54.16,39.55 54.16,36.63 57.08,36.63"/>
+    <poly id="obs_12" type="obstacle_pillar" color="180,75,75,255" fill="1" layer="2" shape="75.19,36.23 74.87,37.01 74.09,37.33 73.31,37.01 72.99,36.23 73.31,35.45 74.09,35.13 74.87,35.45"/>
+    <poly id="obs_13" type="obstacle_building" color="110,125,150,255" fill="1" layer="2" shape="43.38,87.74 39.47,87.74 39.47,83.83 43.38,83.83"/>
+    <poly id="obs_14" type="obstacle_building" color="110,125,150,255" fill="1" layer="2" shape="84.48,82.40 80.67,82.40 80.67,78.59 84.48,78.59"/>
+    <poly id="obs_15" type="obstacle_pillar" color="180,75,75,255" fill="1" layer="2" shape="24.63,9.58 24.31,10.35 23.53,10.68 22.75,10.35 22.43,9.58 22.75,8.80 23.53,8.47 24.31,8.80"/>
+    <poly id="obs_16" type="obstacle_crate" color="185,120,55,255" fill="1" layer="2" shape="84.38,96.75 82.86,96.75 82.86,95.23 84.38,95.23"/>
+</additional>
